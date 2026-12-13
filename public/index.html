@@ -1,0 +1,99 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VOCES — El Archivo Perdido</title>
+<style>
+:root{--bg:#0e0e10;--p:#18181b;--l:#2c2c31;--r:#8b1a1a;--rl:#d55;--pa:#d9d0bf;--m:#9a9a9f}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 20% 0,#1c1c20,var(--bg) 60%);color:#e8e4da;font:17px/1.55 system-ui,sans-serif;min-height:100vh}
+h1,h2,h3,h4,.logo,button{font-family:'Courier New',monospace}
+#bar{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:.8rem 1.2rem;background:#0b0b0d;border-bottom:1px solid var(--l);z-index:5}
+#bar a{color:var(--pa);cursor:pointer;margin-left:1rem;font-size:.9rem}.logo{letter-spacing:.3em;color:var(--rl);font-weight:700;cursor:pointer}
+#pg{position:absolute;left:0;bottom:0;height:3px;background:var(--r);transition:width .5s}
+main{max-width:960px;margin:0 auto;padding:1.5rem 1rem 4rem}
+.hero{text-align:center;padding:3.5rem 0}.hero h1{font-size:clamp(3rem,12vw,6rem);margin:0;letter-spacing:.25em;color:var(--pa);animation:rv 1.6s both}
+@keyframes rv{from{opacity:0;filter:blur(8px);letter-spacing:.6em}}@media(prefers-reduced-motion:reduce){.hero h1{animation:none}}
+.hero h3{color:var(--rl);letter-spacing:.4em;margin:.2rem 0 2rem}.q{font-style:italic;color:var(--pa)}.q small{color:var(--m)}
+.act{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin:1.2rem 0}.act.l{justify-content:flex-start}
+button{background:transparent;color:var(--pa);border:1px solid #555;padding:.7rem 1.1rem;cursor:pointer;font-size:.9rem}
+button:hover:not(:disabled){border-color:var(--rl)}button:disabled{opacity:.4;cursor:not-allowed}button.pri{background:var(--r);border-color:var(--r);color:#fff}
+:focus-visible{outline:2px solid var(--rl);outline-offset:2px}
+.box{background:var(--p);border:1px solid var(--l);border-left:4px solid var(--r);padding:1.3rem;margin:1rem 0}
+blockquote{margin:0 0 1rem;padding:1rem;background:#e6dcc6;color:#222;font-family:'Courier New',monospace}blockquote small{display:block;color:#6a1d1d;margin-bottom:.4rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}.card{background:var(--p);border:1px solid var(--l);padding:1.2rem;display:flex;flex-direction:column;gap:.4rem}
+.card.LOCKED{opacity:.55}.card.DONE{border-color:#3d7a4a}.card h3,.card h4{margin:0}.fl{font-size:2.4rem}.st{color:var(--rl);font-size:.85rem}
+.opt{display:block;width:100%;text-align:left;margin:.4rem 0}.opt.on{border-color:var(--rl);background:#2a1414}
+select,input{background:#0e0e10;color:#eee;border:1px solid #555;padding:.6rem;font-size:1rem;width:100%;max-width:340px}.row{display:flex;justify-content:space-between;gap:1rem;margin:.4rem 0;align-items:center}.row select{width:80px}
+.fb{margin-top:1rem;padding:1rem;border:1px solid}.fb.ok{border-color:#3d7a4a;background:#122017}.fb.no{border-color:var(--rl);background:#241212}
+.m{color:var(--m);font-size:.9rem}table{width:100%;border-collapse:collapse;margin-top:1rem}td,th{border-bottom:1px solid var(--l);padding:.5rem;text-align:left}
+@media(max-width:600px){body{font-size:16px}#who{display:none}}
+.pod{display:flex;align-items:flex-end;justify-content:center;gap:.6rem;margin:1.5rem 0}.pod div{flex:1;max-width:200px;text-align:center;background:var(--p);border:1px solid var(--l);padding:.8rem .4rem}.pod h3{margin:0}.pod .p1{min-height:150px;border-color:var(--rl)}.pod .p2{min-height:120px}.pod .p3{min-height:95px}.tabs button.on{border-color:var(--rl);background:#2a1414}
+</style></head><body>
+<header id="bar"><span class="logo" onclick="go('home')">VOCES</span><span><span id="who" class="m"></span><a onclick="go('rank')">Ranking</a><a onclick="go('gloss')">Glossário</a></span><div id="pg"></div></header>
+<main id="app"></main>
+<script>
+const L='ABCDE',R=[['Dictadura','Ditadura'],['Libertad','Liberdade'],['Democracia','Democracia'],['Derechos humanos','Direitos humanos'],['Censura','Censura'],['Desaparición','Desaparecimento'],['Resistencia','Resistência'],['Memoria','Memória'],['Gobierno','Governo'],['Historia','História'],['Justicia','Justiça'],['Elecciones','Eleições'],['Represión','Repressão'],['Golpe de Estado','Golpe de Estado'],['Testimonio','Testemunho'],['Familia','Família'],['Persecución','Perseguição'],['Democrático','Democrático']];
+const M={1:{c:'CHILE',a:'Archivo 01',f:'🇨🇱',t:'El silencio de Chile',d:'11 de setembro de 1973: o golpe contra Salvador Allende e os anos do regime de Pinochet.',msg:'Archivo de Chile recuperado.',s:'Em 11 de setembro de 1973, um golpe de Estado derrubou o presidente Salvador Allende. Augusto Pinochet tornou-se a principal figura do regime militar, que durou até 1990 e foi marcado por repressão política, censura, prisões, torturas e desaparecimentos forçados. O plebiscito de 1988 rejeitou a continuidade de Pinochet e abriu caminho para a redemocratização, com o governo de Patricio Aylwin a partir de 1990.'},
+2:{c:'ARGENTINA',a:'Archivo 02',f:'🇦🇷',t:'Las voces desaparecidas',d:'24 de março de 1976: o Proceso de Reorganización Nacional e a luta por memória, verdade e justiça.',msg:'Las voces no serán olvidadas.',s:'Em 24 de março de 1976, um golpe militar derrubou Isabel Perón e instaurou o Proceso de Reorganización Nacional, que durou até 1983. O regime praticou perseguições, sequestros, torturas, censura e desaparecimentos forçados. As Madres de Plaza de Mayo exigiram informações sobre seus filhos desaparecidos e tornaram-se símbolo da luta por memória, verdade e justiça. Em 1983, Raúl Alfonsín assumiu o governo democrático.'},
+3:{c:'BRASIL',a:'Archivo 03',f:'🇧🇷',t:'Memorias de la resistencia',d:'1964–1985: censura, AI-5, resistência cultural e estudantil e a campanha pelas Diretas Já.',msg:'Archivo de Brasil recuperado.',s:'O movimento político-militar de 31 de março e 1º de abril de 1964 derrubou João Goulart e instalou uma ditadura que durou até 1985. Em dezembro de 1968, o AI-5 aprofundou a repressão, com censura, prisões, torturas e suspensão de direitos políticos. A resistência veio de movimentos estudantis, manifestações, produção cultural e mobilizações sociais. A campanha Diretas Já (1983–1984) marcou a redemocratização.'}};
+const FIN={doc:'Chile, Argentina y Brasil tienen historias diferentes, pero comparten experiencias de autoritarismo, represión y lucha por la democracia. Conocer el pasado es fundamental para comprender el presente y construir un futuro más justo.',tr:'Chile, Argentina e Brasil possuem histórias diferentes, mas compartilham experiências de autoritarismo, repressão e luta pela democracia. Conhecer o passado é fundamental para compreender o presente e construir um futuro mais justo.',q:'¿Por qué es importante preservar la memoria histórica?',o:['Para olvidar los acontecimientos del pasado.','Para comprender la historia, reconocer las violaciones de derechos humanos y fortalecer la democracia.','Para impedir que las personas conozcan la historia.','Para justificar los gobiernos autoritarios.']};
+
+// ---------- sessão e API (o servidor controla regras, pontuação e gabarito) ----------
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let S=null;try{S=JSON.parse(localStorage.getItem('voces.s'))}catch{}
+let GS=null,MS=null,tmp={};
+const sv=()=>{try{S?localStorage.setItem('voces.s',JSON.stringify(S)):localStorage.removeItem('voces.s')}catch{}};
+const tm=ms=>{const s=Math.round(ms/1000);return Math.floor(s/60)+'min '+String(s%60).padStart(2,'0')+'s'};
+const dt=x=>new Date(x).toLocaleDateString('pt-BR');
+const er=e=>{const d=document.createElement('div');d.className='fb no';d.textContent=e.m||'Erro inesperado.';$('#app').prepend(d);setTimeout(()=>d.remove(),6000)};
+async function api(p,o={}){const h={'Content-Type':'application/json'};if(S&&p.startsWith('/games/')&&p!=='/games/start')h.Authorization='Bearer '+S.token;
+ let r;try{r=await fetch('/api'+p,{method:o.method,headers:h,body:o.body?JSON.stringify(o.body):undefined})}catch{throw{m:'Sem conexão com o servidor.'}}
+ const j=await r.json().catch(()=>({}));
+ if(!r.ok){if(r.status===401&&S){S=null;sv()}throw{s:r.status,m:j.error||'Erro inesperado.'}}return j}
+const bar=()=>{$('#who').textContent=GS&&S?`${S.nick} · ${GS.score} pts · ${GS.answered}/${GS.total}`:'';$('#pg').style.width=GS&&S?GS.answered/GS.total*100+'%':'0'};
+const set=h=>{$('#app').innerHTML=h;bar();window.scrollTo(0,0)};
+const refresh=async()=>{GS=await api('/games/'+S.gameId);bar()};
+const loadMS=async()=>{MS=await api(`/games/${S.gameId}/missions`)};
+const fmtKey=(c,k)=>{const p=k.split(',');return c.type==='CHOICE'?`${p[0]}) ${c.options[L.indexOf(p[0])]}`:c.type==='TIMELINE'?p.map(n=>c.items[n-1]).join(' → '):c.items.map((t,i)=>`${t} = ${c.options[L.indexOf(p[i])]}`).join('; ')};
+const V={};
+async function go(v,x){tmp={};try{
+ if(!S){GS=null;if(!['home','how','about','name','gloss','rank'].includes(v))v='home'}
+ else if(['dash','mission','final'].includes(v)){await refresh();if(v!=='final')await loadMS()}
+ await V[v](x)}catch(e){er(e);if(!S&&v!=='home')V.home()}}
+const txt=(t,p)=>set(`<section class="box"><h2>${t}</h2><p>${p}</p><button onclick="go('home')">Voltar</button></section>`);
+V.how=()=>txt('Como jogar','Você recebe um arquivo digital incompleto sobre as ditaduras no Chile, na Argentina e no Brasil. Cada arquivo tem 5 desafios. Cada acerto vale 100 pontos (máximo de 1.500). A resposta é registrada uma única vez e a correta só aparece depois do envio. Conclua os 5 desafios para liberar o próximo arquivo. Ao final, seu nome entra no ranking pela pontuação e pelo tempo. Seu progresso fica salvo e pode ser retomado neste navegador.');
+V.about=()=>txt('Sobre o projeto','VOCES integra História e Língua Espanhola. Os registros tratam de violações de direitos humanos com respeito às vítimas. Os textos em espanhol são documentos didáticos elaborados para fins educativos, não documentos históricos autênticos.');
+V.home=()=>{set(`<section class="hero"><h1>VOCES</h1><h3>EL ARCHIVO PERDIDO</h3><p class="q">“Hay historias que no pueden ser olvidadas.”<br><small>Existem histórias que não podem ser esquecidas.</small></p><div class="act">${S?`<button class="pri" onclick="go('dash')">CONTINUAR COMO ${esc(S.nick.toUpperCase())}</button>`:''}<button class="${S?'':'pri'}" onclick="go('name')">INICIAR INVESTIGAÇÃO</button><button onclick="go('rank')">RANKING</button><button onclick="go('how')">COMO JOGAR</button><button onclick="go('about')">SOBRE O PROJETO</button></div></section>`)};
+V.name=()=>{set(`<section class="box"><h2>Bienvenido, investigador.</h2><p>Seu objetivo é recuperar os arquivos, compreender os acontecimentos e completar o acervo da memória. Apelidos podem se repetir: sua partida é identificada por uma chave exclusiva guardada neste navegador.</p><input id="nm" maxlength="40" placeholder="Seu nome ou apelido" oninput="$('#ok').disabled=!this.value.trim()"><div class="act l"><button id="ok" class="pri" disabled onclick="newGame()">INICIAR INVESTIGAÇÃO</button><button onclick="go('home')">Voltar</button></div></section>`);$('#nm').onkeydown=e=>{if(e.key==='Enter'&&e.target.value.trim())newGame()}};
+async function newGame(){const n=$('#nm').value.trim();if(!n)return;$('#ok').disabled=true;
+ try{const p=await api('/players',{method:'POST',body:{nickname:n}});const g=await api('/games/start',{method:'POST',body:{playerId:p.playerId}});S={gameId:g.gameId,token:g.token,nick:p.nickname};sv();go('dash')}catch(e){er(e);$('#ok').disabled=false}}
+V.dash=()=>{let h='<h2>Painel de arquivos</h2><div class="cards">';
+ for(const m of MS){const X=M[m.id];h+=`<article class="card ${m.status==='COMPLETED'?'DONE':m.status}"><div class="fl">${X.f}</div><h3>${X.c} — ${X.a}</h3><h4>${X.t}</h4><p>${X.d}</p><p class="m">${m.total} desafios · ${m.answered}/${m.total} respondidos · ${m.score} pts</p><span class="st">${{LOCKED:'Bloqueado',AVAILABLE:'Disponível',COMPLETED:'Concluído'}[m.status]}</span><button class="pri" ${m.status==='LOCKED'?'disabled':''} onclick="go('mission',${m.id})">${m.status==='LOCKED'?'BLOQUEADO':m.status==='COMPLETED'?'REVISAR':'ABRIR ARQUIVO'}</button></article>`}
+ h+='</div>';if(GS.answered===GS.total)h+=`<div class="box"><h3>La memoria está completa</h3><button class="pri" onclick="go('final')">${GS.status==='FINISHED'?'VER RESULTADO':'IR À MISSÃO FINAL'}</button></div>`;set(h)};
+V.mission=(m,i)=>{const X=M[m],mi=MS.find(x=>x.id===m);if(mi.status==='LOCKED')return go('dash');
+ const list=mi.challenges;if(i===undefined){i=list.findIndex(c=>!c.result);if(i<0)i=list.length-1}
+ const c=list[i],r=c.result;tmp={m,i,c,list,sel:'',seq:[],pr:{}};
+ set(`<h2>${X.f} ${X.a} — ${X.t}</h2><p class="m">Desafio ${i+1} de ${list.length}</p><div class="box">${c.doc?`<blockquote><small>Documento didático (texto elaborado para fins educativos)</small>${esc(c.doc)}</blockquote>`:''}<h3>${esc(c.prompt)}</h3><div id="in"></div><div id="send">${r?'':'<button class="pri" id="sb" disabled onclick="send()">ENVIAR RESPOSTA</button>'}</div><div id="fb"></div></div><div class="act l"><button ${i===0?'disabled':''} onclick="V.mission(${m},${i-1})">Anterior</button><button ${i===list.length-1||!r?'disabled':''} onclick="V.mission(${m},${i+1})">Próximo</button></div><div id="end"></div>`);
+ draw();if(r)showFb();endBox()};
+function draw(){const{c,sel,seq,pr}=tmp,r=c.result,d=r?'disabled':'',v=r?r.response.split(','):[];let h='';
+ if(c.type==='CHOICE')h=c.options.map((o,i)=>`<button ${d} class="opt ${(r?v[0]:sel)===L[i]?'on':''}" onclick="tmp.sel='${L[i]}';draw()">${L[i]}) ${esc(o)}</button>`).join('');
+ if(c.type==='TIMELINE')h=c.items.map((t,i)=>`<button class="opt" ${d||seq.includes(i+1)?'disabled':''} onclick="tmp.seq.push(${i+1});draw()">${esc(t)}</button>`).join('')+`<p class="m">Sequência: ${(r?v:seq).map(n=>c.items[n-1]).join(' → ')||'clique nos eventos em ordem'}</p>${r?'':'<button onclick="tmp.seq=[];draw()">Limpar</button>'}`;
+ if(c.type==='MATCH')h='<ul class="m">'+c.options.map((o,i)=>`<li>${L[i]}) ${esc(o)}</li>`).join('')+'</ul>'+c.items.map((t,i)=>`<label class="row">${esc(t)}<select ${d} onchange="tmp.pr[${i}]=this.value;draw()"><option value="">—</option>${c.options.map((_,j)=>`<option ${(r?v[i]:pr[i])===L[j]?'selected':''}>${L[j]}</option>`).join('')}</select></label>`).join('');
+ $('#in').innerHTML=h;const sb=$('#sb');if(sb)sb.disabled=!val()}
+const val=()=>{const{c,sel,seq,pr}=tmp;return c.type==='CHOICE'?sel:c.type==='TIMELINE'?(seq.length===c.items.length?seq.join(','):''):(c.items.every((_,i)=>pr[i])?c.items.map((_,i)=>pr[i]).join(','):'')};
+async function send(){const{c}=tmp,v=val();if(!v||tmp.busy||c.result)return;tmp.busy=1;$('#sb').disabled=true;
+ try{c.result=await api(`/games/${S.gameId}/answer`,{method:'POST',body:{challengeId:c.id,response:v}});$('#send').innerHTML='';draw();showFb();await refresh();endBox()}
+ catch(e){er(e);tmp.busy=0;if($('#sb'))$('#sb').disabled=!val()}}
+function showFb(){const{c}=tmp,r=c.result;$('#fb').innerHTML=`<div class="fb ${r.correct?'ok':'no'}"><strong>${r.correct?'✔ Correto! +100 pontos':'✘ Incorreto. 0 pontos'}</strong>${r.correct?'':`<p>Resposta correta: ${esc(fmtKey(c,r.key))}</p>`}<p>${esc(r.explanation)}</p><p class="m">Vocabulário: ${esc(r.vocab)}</p></div>`;document.querySelector('.act button:last-child').disabled=tmp.i===tmp.list.length-1}
+function endBox(){const{m,list}=tmp;if(!list.every(c=>c.result))return;const pts=list.reduce((t,c)=>t+c.result.points,0),last=m===MS.length;
+ $('#end').innerHTML=`<div class="box"><h3>${M[m].msg}</h3><p>${M[m].s}</p><p class="m">Pontos neste arquivo: ${pts} / ${list.length*100}</p><button class="pri" onclick="go('${last?'final':'dash'}')">${last?'IR À MISSÃO FINAL':'VOLTAR AO PAINEL'}</button></div>`}
+V.final=async()=>{
+ if(GS.status!=='FINISHED'){if(GS.answered<GS.total)return go('dash');
+  set(`<section class="box"><h2>LA MEMORIA ESTÁ COMPLETA</h2><blockquote>${FIN.doc}</blockquote><p class="m">${FIN.tr}</p><h3>${FIN.q}</h3><p class="m">Pergunta de reflexão: não vale pontos. Ao enviar, sua partida é finalizada e entra no ranking.</p>${FIN.o.map((o,i)=>`<button class="opt" onclick="document.querySelectorAll('.opt').forEach(b=>b.classList.remove('on'));this.classList.add('on');tmp.s='${L[i]}';$('#rb').disabled=false">${L[i]}) ${o}</button>`).join('')}<button class="pri" id="rb" disabled onclick="fin()">ENVIAR REFLEXÃO E FINALIZAR</button></section>`);return}
+ const r=await api(`/games/${S.gameId}/result`);
+ set(`<section class="box"><h2>¡Felicitaciones, investigador!</h2><p>Has recuperado los archivos y descubierto la importancia de la memoria histórica.</p>${tmp.refl===undefined?'':`<p class="m">${tmp.refl?'Reflexão correta: B.':'A resposta mais adequada era B: preservar a memória ajuda a compreender a história, reconhecer violações de direitos humanos e fortalecer a democracia.'}</p>`}<h3>${esc(r.nickname)} — ${r.title}</h3><p>Pontuação: <strong>${r.score} / 1.500</strong> (${r.percent}% de aproveitamento) · Acertos: ${r.correct} · Erros: ${r.errors}</p><p>Tempo total: <strong>${tm(r.durationMs)}</strong> · Posição no ranking: <strong>${r.position}º</strong></p><ul>${r.missions.map(x=>`<li>${M[x.id].f} ${M[x.id].c}: ${x.score} / 500 · ${tm(x.timeMs)}</li>`).join('')}</ul><p class="q">“Recuperar la memoria es dar voz a la historia.”</p><div class="act l"><button class="pri" onclick="go('rank')">VER RANKING</button><button onclick="go('dash')">Voltar ao painel</button><button onclick="S=null;sv();go('home')">NOVA PARTIDA</button></div></section>`)};
+async function fin(){try{const f=await api(`/games/${S.gameId}/finish`,{method:'POST',body:{reflection:tmp.s}});tmp.refl=f.reflectionCorrect;await refresh();V.final()}catch(e){er(e)}}
+V.rank=async(t=0)=>{const d=await api(t?`/ranking/missions/${t}`:'/ranking'),rows=d.rows,tabs=[[0,'Geral'],...[1,2,3].map(i=>[i,M[i].c])];
+ const pod=[1,0,2].filter(i=>rows[i]).map(i=>`<div class="p${i+1}"><h3>${['🥇','🥈','🥉'][i]}</h3><strong>${esc(rows[i].nickname)}</strong><br>${rows[i].score} pts<br><span class="m">${tm(rows[i].durationMs)}</span></div>`).join('');
+ set(`<h2>Ranking</h2><div class="act l tabs">${tabs.map(([i,n])=>`<button class="${i===t?'on':''}" onclick="go('rank',${i})">${n}</button>`).join('')}</div>${rows.length?`<div class="pod">${pod}</div><table><tr><th>#</th><th>Jogador</th><th>Pontos</th><th>Tempo</th><th>Data</th></tr>${rows.map(r=>`<tr><td>${r.position}</td><td>${esc(r.nickname)}</td><td>${r.score}</td><td>${tm(r.durationMs)}</td><td>${dt(r.finishedAt)}</td></tr>`).join('')}</table>`:'<div class="box">Ainda não há partidas finalizadas. Conclua uma investigação para abrir o ranking.</div>'}`)};
+const nz=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+V.gloss=()=>{set(`<section class="box"><h2>Glossário espanhol–português</h2><input id="q" placeholder="Pesquisar palavra" oninput="gl()"><div id="t"></div></section>`);gl()};
+function gl(){const q=nz($('#q').value),r=R.filter(([e,p])=>nz(e+p).includes(q));$('#t').innerHTML=r.length?`<table><tr><th>Español</th><th>Português</th></tr>${r.map(([e,p])=>`<tr><td>${e}</td><td>${p}</td></tr>`).join('')}</table>`:'<p>Nenhum termo encontrado. Tente outra palavra.</p>'}
+go('home');
+</script></body></html>

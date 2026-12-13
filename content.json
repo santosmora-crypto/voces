@@ -1,0 +1,281 @@
+{
+ "missions": [
+  {
+   "id": 1,
+   "country": "CHILE",
+   "title": "El silencio de Chile"
+  },
+  {
+   "id": 2,
+   "country": "ARGENTINA",
+   "title": "Las voces desaparecidas"
+  },
+  {
+   "id": 3,
+   "country": "BRASIL",
+   "title": "Memorias de la resistencia"
+  }
+ ],
+ "challenges": [
+  {
+   "id": 1,
+   "mission": 1,
+   "type": "CHOICE",
+   "doc": "El 11 de septiembre de 1973, Chile sufrió un golpe de Estado que puso fin al gobierno de Salvador Allende.",
+   "prompt": "¿Qué ocurrió en Chile el 11 de septiembre de 1973?",
+   "items": [],
+   "options": [
+    "Se inició un proceso de independencia.",
+    "Ocurrió un golpe de Estado.",
+    "Se celebraron elecciones presidenciales.",
+    "Se estableció una nueva constitución democrática."
+   ],
+   "key": "B",
+   "explanation": "Em 11 de setembro de 1973, as Forças Armadas chilenas realizaram um golpe de Estado que derrubou o governo de Salvador Allende.",
+   "vocab": "Golpe de Estado = Golpe de Estado; Gobierno = Governo; Presidente = Presidente"
+  },
+  {
+   "id": 2,
+   "mission": 1,
+   "type": "CHOICE",
+   "doc": "",
+   "prompt": "¿Quién fue la principal figura del régimen militar chileno después del golpe de Estado de 1973?",
+   "items": [],
+   "options": [
+    "Salvador Allende.",
+    "Augusto Pinochet.",
+    "Juan Domingo Perón.",
+    "Raúl Alfonsín."
+   ],
+   "key": "B",
+   "explanation": "Augusto Pinochet tornou-se a principal figura do regime militar chileno, que governou o país entre 1973 e 1990.",
+   "vocab": "Régimen militar = Regime militar; Gobierno = Governo; Historia = História"
+  },
+  {
+   "id": 3,
+   "mission": 1,
+   "type": "CHOICE",
+   "doc": "Durante la dictadura, muchas personas fueron perseguidas por sus ideas políticas. La libertad de expresión fue restringida y hubo censura.",
+   "prompt": "¿Qué significa la expresión \"libertad de expresión\"?",
+   "items": [],
+   "options": [
+    "Liberdade de expressão.",
+    "Liberdade econômica.",
+    "Liberdade religiosa.",
+    "Liberdade de circulação."
+   ],
+   "key": "A",
+   "explanation": "A expressão representa o direito de manifestar opiniões e ideias. Durante a ditadura chilena, esse direito foi restringido por práticas de censura e repressão.",
+   "vocab": "Libertad = Liberdade; Expresión = Expressão; Censura = Censura"
+  },
+  {
+   "id": 4,
+   "mission": 1,
+   "type": "TIMELINE",
+   "doc": "",
+   "prompt": "Organize os acontecimentos na sequência histórica correta (do mais antigo ao mais recente).",
+   "items": [
+    "Fim do regime militar chileno",
+    "Golpe de Estado contra Salvador Allende",
+    "Plebiscito de 1988"
+   ],
+   "options": [],
+   "key": "2,3,1",
+   "explanation": "1973: golpe de Estado. 1988: plebiscito sobre a continuidade de Pinochet no poder. 1990: fim do regime militar e início do governo democrático de Patricio Aylwin.",
+   "vocab": "Plebiscito = Plebiscito; Democracia = Democracia; Elecciones = Eleições"
+  },
+  {
+   "id": 5,
+   "mission": 1,
+   "type": "MATCH",
+   "doc": "",
+   "prompt": "Relacione as palavras em espanhol aos seus significados em português.",
+   "items": [
+    "Democracia",
+    "Censura",
+    "Derechos humanos",
+    "Libertad",
+    "Dictadura"
+   ],
+   "options": [
+    "Direitos humanos",
+    "Ditadura",
+    "Liberdade",
+    "Democracia",
+    "Censura"
+   ],
+   "key": "D,E,A,C,B",
+   "explanation": "Esses conceitos ajudam a compreender os impactos políticos e sociais de regimes autoritários e a importância da proteção dos direitos fundamentais.",
+   "vocab": "Libertad = Liberdade; Dictadura = Ditadura; Derechos humanos = Direitos humanos"
+  },
+  {
+   "id": 6,
+   "mission": 2,
+   "type": "CHOICE",
+   "doc": "El 24 de marzo de 1976, las Fuerzas Armadas tomaron el poder en Argentina mediante un golpe de Estado.",
+   "prompt": "¿Qué ocurrió en Argentina en 1976?",
+   "items": [],
+   "options": [
+    "El país conquistó su independencia.",
+    "Se inició una dictadura militar.",
+    "Se estableció una monarquía.",
+    "Terminó la censura."
+   ],
+   "key": "B",
+   "explanation": "Em 24 de março de 1976, as Forças Armadas argentinas derrubaram o governo de Isabel Perón e instauraram uma ditadura militar.",
+   "vocab": "Fuerzas Armadas = Forças Armadas; Poder = Poder; Golpe de Estado = Golpe de Estado"
+  },
+  {
+   "id": 7,
+   "mission": 2,
+   "type": "CHOICE",
+   "doc": "",
+   "prompt": "¿Cuál era el principal objetivo de las Madres de Plaza de Mayo?",
+   "items": [],
+   "options": [
+    "Apoyar la dictadura militar.",
+    "Exigir información sobre sus hijos desaparecidos.",
+    "Organizar elecciones militares.",
+    "Defender la censura."
+   ],
+   "key": "B",
+   "explanation": "As Madres de Plaza de Mayo foram mulheres que se organizaram para exigir informações sobre seus filhos desaparecidos durante a ditadura argentina. Sua atuação tornou-se um símbolo de luta pela memória, verdade e justiça.",
+   "vocab": "Madres = Mães; Hijos = Filhos; Desaparecidos = Desaparecidos; Justicia = Justiça"
+  },
+  {
+   "id": 8,
+   "mission": 2,
+   "type": "CHOICE",
+   "doc": "Durante la dictadura argentina, miles de personas fueron víctimas de desapariciones forzadas. Muchas familias pasaron años buscando respuestas.",
+   "prompt": "¿Qué buscaban las familias de las personas desaparecidas?",
+   "items": [],
+   "options": [
+    "Información y respuestas.",
+    "Nuevas fronteras.",
+    "Poder político.",
+    "Una nueva moneda."
+   ],
+   "key": "A",
+   "explanation": "As famílias procuravam informações sobre o paradeiro de seus parentes e buscavam respostas sobre os desaparecimentos.",
+   "vocab": "Familias = Famílias; Respuestas = Respostas; Información = Informação"
+  },
+  {
+   "id": 9,
+   "mission": 2,
+   "type": "TIMELINE",
+   "doc": "",
+   "prompt": "Organize os acontecimentos na sequência histórica correta (do mais antigo ao mais recente).",
+   "items": [
+    "Posse de Raúl Alfonsín e retorno ao governo democrático",
+    "Golpe militar contra Isabel Perón",
+    "Guerra das Malvinas"
+   ],
+   "options": [],
+   "key": "2,3,1",
+   "explanation": "1976: golpe militar que instaurou a ditadura. 1982: Guerra das Malvinas; a derrota militar enfraqueceu a junta e acelerou a abertura política. 1983: eleições e posse de Raúl Alfonsín, que encerraram a ditadura e restabeleceram o governo democrático.",
+   "vocab": "Golpe = Golpe; Guerra de las Malvinas = Guerra das Malvinas; Gobierno democrático = Governo democrático; Retorno = Retorno"
+  },
+  {
+   "id": 10,
+   "mission": 2,
+   "type": "CHOICE",
+   "doc": "",
+   "prompt": "Completa: \"La memoria es importante para conocer la ______ y defender los derechos humanos.\"",
+   "items": [],
+   "options": [
+    "historia",
+    "comida",
+    "música",
+    "economía"
+   ],
+   "key": "A",
+   "explanation": "A memória é importante para conhecer a história e defender os direitos humanos. A memória histórica permite reconhecer violações, preservar testemunhos e contribuir para que essas práticas não sejam esquecidas ou repetidas.",
+   "vocab": "Memoria = Memória; Historia = História; Derechos humanos = Direitos humanos"
+  },
+  {
+   "id": 11,
+   "mission": 3,
+   "type": "CHOICE",
+   "doc": "",
+   "prompt": "¿En qué año comenzó la dictadura militar brasileña?",
+   "items": [],
+   "options": [
+    "1945.",
+    "1964.",
+    "1973.",
+    "1988."
+   ],
+   "key": "B",
+   "explanation": "A ditadura militar brasileira começou em 1964, após a deposição do presidente João Goulart, e durou até 1985.",
+   "vocab": "Comenzó = Começou; Dictadura = Ditadura; Presidente = Presidente"
+  },
+  {
+   "id": 12,
+   "mission": 3,
+   "type": "CHOICE",
+   "doc": "",
+   "prompt": "¿Cuál fue el objetivo de la Comisión Nacional de la Verdad creada en Brasil?",
+   "items": [],
+   "options": [
+    "Investigar violaciones de derechos humanos cometidas en el pasado.",
+    "Organizar las elecciones presidenciales.",
+    "Censurar libros y canciones.",
+    "Defender el régimen militar."
+   ],
+   "key": "A",
+   "explanation": "A Comissão Nacional da Verdade foi criada em 2011 para investigar graves violações de direitos humanos ocorridas no Brasil entre 1946 e 1988, período que inclui a ditadura militar. Seu relatório final foi entregue em 2014 e reforçou o direito à memória e à verdade.",
+   "vocab": "Comisión de la Verdad = Comissão da Verdade; Investigar = Investigar; Violaciones = Violações; Derechos humanos = Direitos humanos"
+  },
+  {
+   "id": 13,
+   "mission": 3,
+   "type": "CHOICE",
+   "doc": "Durante los gobiernos autoritarios, la censura limitó la circulación de noticias, libros, canciones y otras expresiones culturales.",
+   "prompt": "¿Qué significa la palabra \"censura\" en este contexto?",
+   "items": [],
+   "options": [
+    "Controle e restrição de informações e manifestações.",
+    "Liberdade de imprensa.",
+    "Direito ao voto.",
+    "Participação popular."
+   ],
+   "key": "A",
+   "explanation": "A censura restringe ou impede a divulgação de determinadas informações e manifestações. No período da ditadura brasileira, atingiu a imprensa, a produção artística e outros meios de comunicação.",
+   "vocab": "Noticias = Notícias; Libros = Livros; Canciones = Canções; Expresiones culturales = Expressões culturais"
+  },
+  {
+   "id": 14,
+   "mission": 3,
+   "type": "CHOICE",
+   "doc": "",
+   "prompt": "¿Qué movimiento popular brasileño defendió la realización de elecciones directas para presidente durante la década de 1980?",
+   "items": [],
+   "options": [
+    "Madres de Plaza de Mayo.",
+    "Diretas Já.",
+    "Revolución Cubana.",
+    "Proceso de Reorganización Nacional."
+   ],
+   "key": "B",
+   "explanation": "O movimento Diretas Já mobilizou a sociedade brasileira em defesa de eleições diretas para presidente, em 1983 e 1984.",
+   "vocab": "Elecciones = Eleições; Directas = Diretas; Movimiento popular = Movimento popular"
+  },
+  {
+   "id": 15,
+   "mission": 3,
+   "type": "CHOICE",
+   "doc": "",
+   "prompt": "Completa: \"La democracia necesita participación, respeto y ______.\"",
+   "items": [],
+   "options": [
+    "censura.",
+    "libertad.",
+    "dictadura.",
+    "represión."
+   ],
+   "key": "B",
+   "explanation": "A democracia precisa de participação, respeito e liberdade: depende da participação social, do respeito aos direitos e das liberdades fundamentais.",
+   "vocab": "Democracia = Democracia; Libertad = Liberdade; Participación = Participação"
+  }
+ ]
+}
